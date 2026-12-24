@@ -1,0 +1,189 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  name         String
+  role         String   @default("user") // "admin" | "user"
+  active       Boolean  @default(true)
+  email        String?
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  username  String
+  code      String
+  tries     Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Trainee {
+  id                  String   @id // TR-0001
+  name                String
+  joiningDate         String?
+  contactNo           String?
+  courseDuration      String?
+  previousCompany     String?
+  previousDesignation String?
+  email               String?
+  status              String   @default("In Training")
+  experience          String?
+  experienceLevel     String?
+  keySkills           String?
+  emailSubject        String?
+  emailTemplate       String?
+  interviewGuide      String?
+  cvLink              String?
+  notes               String?
+  updatedBy           String?
+  updatedAt           DateTime @updatedAt
+}
+
+model Placement {
+  id             String   @id // PL-0001
+  traineeName    String
+  company        String
+  designation    String?
+  joiningDate    String?
+  grossSalary    Float?
+  feeTerms       String?
+  emi1Amount     Float?
+  emi1DueDate    String?
+  emi1ReceivedOn String?
+  emi2Amount     Float?
+  emi2DueDate    String?
+  emi2ReceivedOn String?
+  badDebt        String?
+  recoveryAction String?
+  remarks        String?
+  updatedBy      String?
+  updatedAt      DateTime @updatedAt
+}
+
+model Application {
+  id                 String   @id // AP-0001
+  traineeName        String
+  date               String
+  company            String
+  companyHrEmail     String?
+  position           String?
+  feedback           String?
+  interviewScheduled String?
+  outcomeRemarks     String?
+  updatedBy          String?
+  updatedAt          DateTime @updatedAt
+}
+
+model Lead {
+  id              String   @id // LD-0001
+  name            String
+  contactNo       String
+  email           String?
+  education       String?
+  source          String?
+  dateAdded       String?
+  courseInterested String?
+  callStatus      String   @default("New")
+  callDate        String?
+  callBackAt      String?
+  nextFollowUp    String?
+  calledBy        String?
+  totalFees       Float?
+  amountPaid      Float?
+  paymentMode     String?
+  paymentDate     String?
+  receiptNo       String?
+  remarks         String?
+  updatedBy       String?
+  updatedAt       DateTime @updatedAt
+}
+
+model Job {
+  id             String   @id // JB-0001
+  company        String
+  role           String
+  hrName         String?
+  hrEmail        String
+  hrPhone        String?
+  location       String?
+  workMode       String?
+  experience     String?
+  salary         String?
+  source         String?
+  postedOn       String?
+  applyBy        String?
+  status         String   @default("Open")
+  jobLink        String?
+  jobDescription String?
+  notes          String?
+  updatedBy      String?
+  updatedAt      DateTime @updatedAt
+}
+
+model Outbox {
+  id            String   @id // OB-0001
+  sender        String?
+  traineeId     String?
+  traineeName   String?
+  to            String
+  company       String?
+  position      String?
+  subject       String
+  body          String
+  ccCandidate   String?
+  attachCv      String?
+  kind          String?  @default("Application")
+  campaign      String?
+  resumeFile    String?
+  status        String   @default("Queued") // Queued | Sent | Replied | Bounced | Failed | Cancelled
+  sentAt        String?
+  resendId      String?
+  repliedAt     String?
+  replySnippet  String?
+  error         String?
+  updatedBy     String?
+  updatedAt     DateTime @updatedAt
+}
+
+model Company {
+  id            String   @id // CO-0001
+  companyName   String
+  industry      String?
+  location      String?
+  website       String?
+  contactPerson String?
+  designation   String?
+  contactNo     String?
+  email         String?
+  status        String   @default("Not Contacted")
+  lastContacted String?
+  nextFollowUp  String?
+  contactedBy   String?
+  rolesTheyHire String?
+  notes         String?
+  updatedBy     String?
+  updatedAt     DateTime @updatedAt
+}
+
+model FollowUp {
+  id           String   @id // FU-0001
+  name         String
+  contactNo    String?
+  followUpDate String?
+  note         String?
+  status       String   @default("Open")
+  leadId       String?
+  updatedBy    String?
+  updatedAt    DateTime @updatedAt
+}
